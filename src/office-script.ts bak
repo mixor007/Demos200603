@@ -1,0 +1,41 @@
+/**
+ * Office Scripts 开发模板
+ * 开发环境：VS Code + GitHub Copilot
+ * 运行环境：Excel Online
+ * 
+ * 注意：ExcelScript 命名空间来自 excel.d.ts 文件
+ */
+
+// 业务逻辑函数 - 使用 Copilot 生成时，确保它理解这是 Office Scripts 环境
+function processWorkbook(workbook: ExcelScript.Workbook): void {
+    // 获取活动工作表
+    const sheet = workbook.getActiveWorksheet();
+
+    // 获取数据范围
+    const table = sheet.getTables()[0];  // 获取第一个表格
+    const dataRange = table.getRange();
+
+    // 读取值（同步 API，无需 await）
+    const values = dataRange.getValues();
+
+    // 处理数据...
+    console.log("Processing data:", values);
+
+    // 设置格式示例
+    const format = dataRange.getFormat();
+    format.getFill().setColor("yellow");
+
+    // 添加新工作表
+    const newSheet = workbook.addWorksheet("Results");
+    newSheet.getRange("A1").setValues([["Processed"]]);
+}
+
+// 入口函数 - 必须是 main，参数必须是 ExcelScript.Workbook
+function main(workbook: ExcelScript.Workbook): void {
+    try {
+        processWorkbook(workbook);
+        console.log("Script completed successfully");
+    } catch (error) {
+        console.log("Error:", error);
+    }
+}

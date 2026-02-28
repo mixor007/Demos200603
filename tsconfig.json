@@ -1,0 +1,31 @@
+{
+    "compilerOptions": {
+        "target": "es2015",
+        "module": "None",
+        "lib": [
+            "es2015",
+            "DOM" //包含DOM API类型，因为Office Scripts运行在浏览器环境
+        ],
+        "strict": true,
+        "esModuleInterop": true, // 启用ES模块互操作
+        "skipLibCheck": true, // 跳过库文件的类型检查
+        "forceConsistentCasingInFileNames": true, // 强制文件名大小写一致
+        "typeRoots": [
+            "./"
+        ],
+        "types": [
+            "excel"
+        ],
+        "noEmit": true // 不生成输出文件（不需要预编译）
+    },
+    "files": [
+        "excel.d.ts"
+    ],
+    "include": [
+        "src/**/*.ts",
+        "test/**/*.ts"
+    ],
+    "exclude": [
+        "node_modules"
+    ]
+}

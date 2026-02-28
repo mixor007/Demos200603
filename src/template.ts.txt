@@ -1,0 +1,40 @@
+/**
+ * @environment Office Scripts for Excel
+ * @api ExcelScript (NOT Office.js)
+ * @key_differences
+ *   - 使用 ExcelScript 命名空间，不是 Excel
+ *   - 同步 API：直接调用，无需 await context.sync()
+ *   - 入口：function main(workbook: ExcelScript.Workbook)
+ *   - 无 import/export，无模块系统
+ *   - 支持 fetch（仅在手动运行时）
+ * @copilot_instructions
+ *   生成代码时，必须使用 ExcelScript 命名空间
+ *   所有 API 调用都是同步的
+ *   不要生成 async/await 包装（除非需要 fetch）
+ */
+
+// ==================== 业务逻辑区域 ====================
+
+function processData(workbook: ExcelScript.Workbook): void {
+  // 在这里编写业务逻辑
+  // Copilot 会根据 @environment 注释理解上下文
+  const sheet = workbook.getActiveWorksheet();
+  const range = sheet.getUsedRange();
+  const values = range.getValues();
+  
+  // 示例：处理数据
+  for (let i = 0; i < values.length; i++) {
+    // 处理每一行...
+  }
+}
+
+// ==================== 入口函数（固定格式）====================
+
+function main(workbook: ExcelScript.Workbook): void {
+  try {
+    processData(workbook);
+    console.log("执行成功");
+  } catch (error) {
+    console.log("错误:", error);
+  }
+}

@@ -1,0 +1,20 @@
+# 忽略大型类型定义文件（可从网络重新下载）
+excel.d.ts
+
+# 忽略生成的临时文件（每次运行 prepare.js 重新生成）
+*-excel.ts
+
+# 忽略 Node 模块（如有）
+node_modules/
+
+# 忽略日志文件
+*.log
+
+# 忽略操作系统文件
+.DS_Store
+Thumbs.db
+
+# 忽略编辑器临时文件，但保留其中的部分文件（! 表示例外）
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
